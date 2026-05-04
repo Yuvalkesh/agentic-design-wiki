@@ -45,9 +45,44 @@ When you ask Claude Code (or Cursor, or your own setup) to "draft microcopy for 
 │   ├── assets/          ← shipped artifacts (one folder each)
 │   ├── lessons-teaching/← feedback rules that survived
 │   └── decisions/       ← filed design decisions
+├── design-systems/      ← reference design systems (Material Design 3 loaded)
+│   └── material-design/
+│       ├── principles.md
+│       ├── tokens/      ← color, typography, spacing, elevation, shape, motion
+│       └── components/  ← Button, FAB, Card, Text Field, Switch, Checkbox,
+│                          Snackbar, Nav Bar, Top App Bar, Dialog, Chip, Menu
+├── content-systems/     ← reference content systems (Microsoft Style Guide loaded)
+│   └── microsoft/
+│       ├── voice.md
+│       ├── top-10.md
+│       ├── microcopy.md
+│       ├── error-messages.md
+│       ├── empty-states.md
+│       ├── terminology.md
+│       ├── accessibility.md
+│       └── bias-free.md
+├── skills/              ← agent recipes that produce design artifacts
+│   ├── generate-button.md
+│   ├── generate-form.md
+│   ├── generate-empty-state.md
+│   ├── generate-error-message.md
+│   ├── generate-microcopy.md
+│   ├── generate-onboarding-flow.md
+│   ├── redline-design.md
+│   └── audit-component.md
 ├── workflows/           ← ingest / edit / query / lint procedures
 └── templates/           ← skeletons for each entity type
 ```
+
+### What `design-systems/`, `content-systems/`, and `skills/` actually do
+
+These are the **library** layer — reference material your agent reads when it generates real artifacts.
+
+- **design-systems/** — third-party systems loaded as markdown. Your agent reads them when it needs to produce a button, a card, a dialog, etc. Currently ships with **Material Design 3** (full token set + 12 core components). Add Apple HIG, Fluent, or your own internal system the same way.
+
+- **content-systems/** — same idea but for words. Voice, terminology, microcopy, error patterns, accessibility writing rules. Currently ships with **Microsoft Writing Style Guide** highlights.
+
+- **skills/** — parameterized recipes that combine the two. `generate-button.md` takes `design_system=material-design` + `content_system=microsoft` + `intent=primary` + `label="Save changes"` and produces correct, accessible JSX on the first try. Eight skills shipped (button, form, empty state, error, microcopy, onboarding, redline, audit).
 
 ---
 
@@ -82,9 +117,13 @@ Open the folder in your agent. Tell it:
 
 Try one of these:
 
-> Draft microcopy for an empty inbox state. Use the `figma-callout` voice. Apply the `progressive-disclosure-for-ai` pattern. File the asset under `wiki/assets/`.
+> Run skill `skills/generate-button.md`. Inputs: design_system=material-design, content_system=microsoft, intent=primary, label="Save changes", output_format=jsx. Save the output as a file.
 
-> Critique this Figma frame using the `design-critic` agent. Output `crit-notes.md` in the asset folder.
+> Run skill `skills/generate-empty-state.md` for an empty projects list. design_system=material-design, content_system=microsoft, cause=first-time, cta_action="Create project".
+
+> Run skill `skills/audit-component.md` against this button: `<button>OK</button>`. design_system=material-design, content_system=microsoft, component_kind=button.
+
+> Critique this Figma frame using the `wiki/agents/design-critic.md` agent. Output `crit-notes.md` in the asset folder.
 
 > I want to study a new designer. Add a profile for [name] under `wiki/influencers/` using the influencer template. Pull their last 10 posts from LinkedIn.
 

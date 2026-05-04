@@ -40,6 +40,16 @@ Operating procedures live in `workflows/`:
 - `workflows/query.md` — answer a question against the wiki
 - `workflows/lint.md` — health check (orphans, contradictions, stale refs)
 
+## Reference libraries (read-only when running a skill)
+
+Three top-level folders sit *outside* `wiki/` and serve as reference material:
+
+- `design-systems/` — third-party design systems loaded as markdown. Currently: `material-design/` (M3 — principles, tokens, 12 core components).
+- `content-systems/` — third-party content systems. Currently: `microsoft/` (Microsoft Writing Style Guide highlights).
+- `skills/` — parameterized recipes that combine design + content systems to produce artifacts. Currently: 8 skills (generate-button, generate-form, generate-empty-state, generate-error-message, generate-microcopy, generate-onboarding-flow, redline-design, audit-component).
+
+When running a skill, **read the listed inputs from these folders first.** Don't invent token values, color roles, or microcopy rules — read them. Skills exist so that two different agents produce the same output for the same inputs.
+
 ## Tidiness rules (non-negotiable)
 
 1. **One entity = one file.** No mega-files.
